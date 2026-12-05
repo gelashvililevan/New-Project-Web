@@ -168,7 +168,7 @@ const journeyData = [
     medal: "gold",
     result: "Gold • 1st Place",
   },
-    {
+  {
     id: "super-copa-espana-madrid-junior-2026",
     image: "./images/gallery/competitions/super_copa_de_espana_madrid_semi.JPG",
     competition: "Super Copa De España Juniors",
@@ -180,15 +180,19 @@ const journeyData = [
     medal: "gold",
     result: "Gold • 1st Place",
   },
+  {
+    id: "copa-catalunya-junior-2a-2026",
+    image: "./images/gallery/podiums/copa_catalunya_juniors_2a.jpeg",
+    competition: "Super Copa De España Juniors",
+    date: "21 | 11 | 2026",
+    location: "• BARCELONA •",
+    weight: "-90 KG",
+    record: "4 - 0",
+    matTime: "09:42",
+    medal: "gold",
+    result: "Gold • 1st Place",
+  },
 ];
-
-const nextCompetition = {
-  id: "copa-catalunya-junior-2a-2026",
-  title: "COPA CATALUNYA JUNIOR",
-  date: "21 | 11 | 2026",
-  location: "• BARCELONA •",
-  category: "-90 KG",
-};
 
 function createJourneyItem(event, index) {
   const side = index % 2 === 0 ? "left" : "right";
@@ -246,51 +250,34 @@ function createJourneyItem(event, index) {
   `;
 }
 
-function createNextJourneyItem(event, index) {
+function createNextJourneyItem(index) {
   const side = index % 2 === 0 ? "left" : "right";
 
   return `
-<div class="journey-item ${side} next">
-<span class="journey-pin" aria-hidden="true"></span>
-    <article class="journey-card">
+    <div class="journey-item ${side} next">
+      <span class="journey-pin" aria-hidden="true"></span>
+      <article class="journey-card">
         <div class="journey-card-content">
-        <div class="journey-target">
-        <i class="fa-solid fa-bullseye"></i>
-    </div>
-            <span class="journey-card-date">
-                ${event.date}
-            </span>
-            <h3 class="journey-card-title">
-                NEXT MISSION
-            </h3>
-            <span class="journey-card-location">
-                ${event.location}
-            </span>
-            <div class="journey-card-divider"></div>
-            <div class="journey-countdown">
-                <strong id="competitionCountdown">-- Days</strong>
+          <div class="journey-target">
+            <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+          </div>
+          <span class="journey-card-date">NEXT MISSION</span>
+          <h3 class="journey-card-title">THE WORK CONTINUES</h3>
+          <div class="journey-card-divider"></div>
+          <div class="journey-card-info">
+            <div class="journey-card-row">
+              <span>Focus</span>
+              <strong>Training &amp; development</strong>
             </div>
-            <div class="journey-card-divider"></div>
-            <div class="journey-card-info">
-                <div class="journey-card-row">
-                    <span>Competition</span>
-                    <strong>${event.title}</strong>
-                </div>
-                <div class="journey-card-row">
-                    <span>Category</span>
-                    <strong>${event.category}</strong>
-                </div>
+            <div class="journey-card-row">
+              <span>Next competition</span>
+              <strong>To be confirmed</strong>
             </div>
-            <a
-  class="site-button journey-card-button"
-  href="./competition.html?id=${encodeURIComponent(event.id)}"
->
-  Competition Details
-</a>
+          </div>
         </div>
-    </article>
-</div>
-`;
+      </article>
+    </div>
+  `;
 }
 
 function renderJourney() {
@@ -298,7 +285,7 @@ function renderJourney() {
 
   timeline.innerHTML =
     journeyData.map(createJourneyItem).join("") +
-    createNextJourneyItem(nextCompetition, journeyData.length);
+    createNextJourneyItem(journeyData.length);
 }
 
 function positionJourneyItems() {
@@ -613,35 +600,3 @@ window.addEventListener("resize", () => {
     buildRoadAtFinalCardPositions();
   }
 });
-
-const countdownElement = document.getElementById("competitionCountdown");
-
-if (countdownElement) {
-  const competitionDay = new Date("2026-11-21T00:00:00+02:00");
-  const dayAfterCompetition = new Date("2026-11-22T00:00:00+02:00");
-
-  function updateCountdown() {
-    const now = new Date();
-
-    countdownElement.classList.remove("results-coming");
-
-    if (now >= dayAfterCompetition) {
-      countdownElement.textContent = "RESULTS COMING SOON";
-      countdownElement.classList.add("results-coming");
-      return;
-    }
-
-    if (now >= competitionDay) {
-      countdownElement.textContent = "TODAY";
-      return;
-    }
-
-    const difference = competitionDay - now;
-    const days = Math.ceil(difference / (1000 * 60 * 60 * 24));
-
-    countdownElement.textContent = `${days} ${days === 1 ? "DAY" : "DAYS"}`;
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 60000);
-}

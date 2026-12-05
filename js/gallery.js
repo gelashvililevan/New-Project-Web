@@ -56,20 +56,6 @@ const galleryImages = [
     shape: "portrait",
   },
   {
-    src: "./images/gallery/podiums/super_copa_de_espana_juniors_tortosa_podium_1.jpeg",
-    title: "At the top of the podium.",
-    meta: "Gold · Tortosa · 28.06.2026",
-    category: "podium",
-    shape: "landscape",
-  },
-  {
-    src: "./images/gallery/podiums/super_copa_de_espana_juniors_tortosa_podium_2.jpeg",
-    title: "A chapter worth keeping.",
-    meta: "Gold · Tortosa · 28.06.2026",
-    category: "podium",
-    shape: "landscape",
-  },
-  {
     src: "./images/gallery/competitions/super_copa_de_espana_absolute_valencia_1.JPG",
     title: "A confidence-changing compliment.",
     meta: "Super Copa de España · Valencia · 16.08.2026",
@@ -82,6 +68,13 @@ const galleryImages = [
     meta: "Super Copa de España · Valencia · 16.08.2026",
     category: "fight",
     shape: "wide",
+  },
+  {
+    src: "./images/gallery/podiums/super_copa_de_espana_juniors_tortosa_podium_2.jpeg",
+    title: "At the top of the podium.",
+    meta: "Gold · Tortosa · 28.06.2026",
+    category: "podium",
+    shape: "landscape",
   },
   {
     src: "./images/gallery/podiums/copa_a_espana_juniors_binefar_podium.jpg",

@@ -1,27 +1,27 @@
 const analyticsData = [
   {
     title: "Competition Medal Rate",
-    percent: 92,
-    value: "13 / 12",
-    description: "Twelve Podiums From Thirteen Competitions.",
+    percent: 93,
+    value: "14 / 13",
+    description: "Thirteen Podiums From Fourteen Competitions.",
   },
   {
     title: "Overall Win Rate",
-    percent: 83,
-    value: "48 / 40",
-    description: "Forty Wins In Official Competitions.",
+    percent: 85,
+    value: "52 / 44",
+    description: "Forty-Four Wins In Official Competitions.",
   },
   {
     title: "Wins By Ippon",
-    percent: 88,
-    value: "40 / 35",
-    description: "Thirty-Five Victories Finished By Ippon.",
+    percent: 87,
+    value: "44 / 38",
+    description: "Thirty-Eight Victories Finished By Ippon.",
   },
   {
     title: "Junior Win Rate",
-    percent: 95,
-    value: "21 / 20",
-    description: "Twenty Wins In Twenty-One Junior Matches.",
+    percent: 96,
+    value: "25 / 24",
+    description: "Twenty-Four Wins In Twenty-Five Junior Matches.",
   },
 ];
 const analyticsGrid = document.getElementById("analyticsGrid");
@@ -117,157 +117,32 @@ if (analyticsGrid) {
   }
 }
 
-const nextCompetition = {
-  id: "copa-catalunya-junior-2a-2026",
-  name: "COPA CATALUNYA JUNIOR 2A",
-  location: "BARCELONA, SPAIN",
-  quote: "ANOTHER COMPETITION, ANOTHER OPPORTUNITY.",
-  target: "2026-11-21T09:00:00+02:00",
-  timeZone: "Europe/Madrid",
-};
-
-function competitionDayKey(date, timeZone) {
-  const parts = new Intl.DateTimeFormat("en", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-  return ["year", "month", "day"]
-    .map((type) => parts.find((part) => part.type === type).value)
-    .join("-");
-}
-
-function competitionState(now, target, timeZone) {
-  const today = competitionDayKey(now, timeZone);
-  const eventDay = competitionDayKey(target, timeZone);
-  return today < eventDay ? "upcoming" : today === eventDay ? "today" : "past";
-}
-
+const latestCompetitionId = "copa-catalunya-junior-2a-2026";
 const countdownContainer = document.getElementById("countdownContainer");
 
 if (countdownContainer) {
-  const targetDate = new Date(nextCompetition.target);
-  const eventDate = new Intl.DateTimeFormat("en-GB", {
-    timeZone: nextCompetition.timeZone,
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  })
-    .format(targetDate)
-    .toUpperCase();
   const reducedCountdownMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
   countdownContainer.innerHTML = `
-    <div class="countdown-wrapper">
+    <div class="countdown-wrapper" data-state="training">
       <div class="countdown-line top"></div>
-      <p class="countdown-title"></p>
-      <h2 class="competition-name">${nextCompetition.name}</h2>
-      <div class="countdown-grid"></div>
-      <p class="competition-location"></p>
-      <p class="competition-quote"></p>
-      <a class="countdown-details" href="./competition.html?id=${encodeURIComponent(nextCompetition.id)}">MORE DETAILS</a>
+      <p class="countdown-title">NEXT CHAPTER</p>
+      <h2 class="competition-name">THE WORK CONTINUES</h2>
+      <p class="competition-location">PREPARING FOR THE NEXT CHALLENGE.</p>
+      <p class="competition-quote">COMPETITION SCHEDULE TO BE CONFIRMED.</p>
+      <a class="countdown-details" href="./competition.html?id=${encodeURIComponent(latestCompetitionId)}">LATEST COMPETITION</a>
       <div class="countdown-line bottom"></div>
     </div>
   `;
 
   const wrapper = countdownContainer.querySelector(".countdown-wrapper");
-  const title = wrapper.querySelector(".countdown-title");
-  const grid = wrapper.querySelector(".countdown-grid");
-  const location = wrapper.querySelector(".competition-location");
-  const quote = wrapper.querySelector(".competition-quote");
-  let currentState = null;
-  let timer = null;
-  let numberElements = [];
-
-  function updateCountdown() {
-    const now = new Date();
-    const state = competitionState(now, targetDate, nextCompetition.timeZone);
-
-    if (state !== currentState) {
-      currentState = state;
-      wrapper.dataset.state = state;
-      title.textContent =
-        state === "past"
-          ? "L A S T\u00a0\u00a0C O M P E T I T I O N"
-          : "N E X T\u00a0\u00a0C O M P E T I T I O N";
-      if (state === "today")
-        title.textContent = "C O M P E T I T I O N\u00a0\u00a0D A Y";
-      location.textContent =
-        state === "past"
-          ? nextCompetition.location
-          : `${nextCompetition.location} • ${eventDate}`;
-      quote.textContent = nextCompetition.quote;
-
-      if (state === "upcoming") {
-        grid.innerHTML = ["days", "hours", "minutes", "seconds"]
-          .map(
-            (unit) => `
-            <div class="time-box ${unit}${wrapper.classList.contains("show") ? " show" : ""}">
-              <span id="${unit}">00</span>
-              <small>${unit.toUpperCase()}</small>
-            </div>
-          `,
-          )
-          .join("");
-        numberElements = [...grid.querySelectorAll(".time-box span")];
-      } else {
-        grid.innerHTML = `
-          <p class="countdown-status" role="status"></p>
-          ${
-            state === "past"
-              ? '<p class="countdown-results-message">RESULTS COMING SOON</p>'
-              : ""
-          }
-        `;
-        grid.querySelector(".countdown-status").textContent =
-          state === "today" ? "TODAY" : eventDate;
-      }
-    }
-
-    if (state === "past") {
-      clearInterval(timer);
-      timer = null;
-      return;
-    }
-    if (state === "today") return;
-
-    const secondsLeft = Math.max(0, Math.floor((targetDate - now) / 1000));
-    const values = [
-      Math.floor(secondsLeft / 86400),
-      Math.floor(secondsLeft / 3600) % 24,
-      Math.floor(secondsLeft / 60) % 60,
-      secondsLeft % 60,
-    ];
-
-    numberElements.forEach((element, index) => {
-      const value = String(values[index]);
-      if (element.textContent === value) return;
-      element.textContent = value;
-      if (index === 3 && !reducedCountdownMotion) {
-        element.classList.remove("tick");
-        void element.offsetWidth;
-        element.classList.add("tick");
-      }
-    });
-  }
-
-  updateCountdown();
-  if (currentState !== "past") timer = setInterval(updateCountdown, 1000);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) updateCountdown();
-  });
 
   function revealCountdown() {
     wrapper.classList.add("show");
-    wrapper.querySelectorAll(".time-box").forEach((box, index) => {
-      if (reducedCountdownMotion) box.classList.add("show");
-      else setTimeout(() => box.classList.add("show"), index * 250);
-    });
     if (reducedCountdownMotion) wrapper.classList.add("finish");
-    else setTimeout(() => wrapper.classList.add("finish"), 1200);
+    else setTimeout(() => wrapper.classList.add("finish"), 400);
   }
 
   if (reducedCountdownMotion) {

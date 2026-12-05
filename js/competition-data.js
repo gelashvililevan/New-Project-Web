@@ -1283,39 +1283,102 @@ export const competitions = {
 
   "copa-catalunya-junior-2a-2026": {
     id: "copa-catalunya-junior-2a-2026",
-    status: "upcoming",
+    status: "completed",
     chapter: "14",
     season: "2026",
-    competition: "Copa Catalunya Junior 2A",
+    competition: "Copa Catalunya Junior 2a",
     date: "21 · 11 · 2026",
-    countdownDate: "2026-11-21T00:00:00+01:00",
     location: "Barcelona, Spain",
+    image: "./images/gallery/podiums/copa_catalunya_juniors_2a.jpeg",
+    medal: "gold",
+    placement: "Gold · 1st Place",
     category: "−90 KG",
-    division: "Junior",
-    level: "Regional Cup",
-    opportunity: {
-      eyebrow: "KEEPING THE MOMENTUM",
-      story:
-        "Only seven days after winning gold in Madrid, I return to the junior circuit in Catalunya. I want to carry that confidence into another competition, keep testing my progress and earn another gold medal.",
-    },
+    record: "4–0",
+    totalMatTime: "09:42",
+    ippons: "3",
+    fastestWin: "01:15",
+    competitors: "6",
+
     preparation: {
       story:
-        "With only a week between competitions, recovery comes first. I want to arrive fresh, maintain the tactics and endurance that worked in Madrid, and sharpen my focus so I am ready from the first exchange.",
+        "Only one week after the Madrid Super Cup, I returned to competition determined to finish the year with another gold medal and a strong performance. With little time between events, my preparation focused on recovery and refining the small details I had identified in Madrid.",
     },
-    objectives: [
+
+    matches: [
+      createMatch("01", "ROUND 1", "WIN", {
+        method: "IPPON",
+        duration: "01:15",
+        score: "100 – 000",
+        technique: "Ko-Soto-Gake",
+        note: "I began patiently, controlling the exchanges rather than rushing to finish. Just over a minute into the contest, I allowed my opponent to establish his preferred grip, recognised the opening, and countered with Ko-Soto-Gake for ippon.",
+        scores: {
+          mine: { ippon: 1, wazaAri: 0, yuko: 0, shidos: 0 },
+          opponent: { ippon: 0, wazaAri: 0, yuko: 0, shidos: 0 },
+        },
+      }),
+
+      createMatch("02", "ROUND 2", "WIN", {
+        method: "IPPON",
+        duration: "02:01",
+        score: "100 – 000",
+        technique: "Harai-Makikomi",
+        note: "My second opponent was the judoka I had beaten in the Catalunya Championship final. I knew how difficult his gripping and defensive style could be, so patience was important. After two minutes of grip fighting, his defence began to weaken. I secured the grip I wanted and finished with Harai-Makikomi for ippon.",
+        scores: {
+          mine: { ippon: 1, wazaAri: 0, yuko: 0, shidos: 0 },
+          opponent: { ippon: 0, wazaAri: 0, yuko: 0, shidos: 0 },
+        },
+      }),
+
+      createMatch("03", "SEMI-FINAL", "WIN", {
+        method: "IPPON",
+        duration: "02:10",
+        score: "100 – 000",
+        technique: "Sumi-Gaeshi",
+        note: "In the semi-final, I faced a close friend and a strong opponent. Our familiarity with each other's judo made the contest tactically demanding, while the friendship added another emotional challenge. We both created opportunities during the opening two minutes, but I eventually secured the grip I needed and finished with Sumi-Gaeshi for ippon.",
+        scores: {
+          mine: { ippon: 1, wazaAri: 0, yuko: 0, shidos: 1 },
+          opponent: { ippon: 0, wazaAri: 0, yuko: 0, shidos: 0 },
+        },
+      }),
+
+      createMatch("04", "FINAL", "WIN", {
+        method: "YUKO",
+        duration: "04:00",
+        score: "001 – 000",
+        technique: "Ko-Soto-Gake",
+        note: "With six competitors in the category, the competition format brought me back against my second-round opponent in the final. He started aggressively again, but I knew what to expect. I scored yuko with Ko-Soto-Gake around the first minute and protected the lead until the end. It secured the gold medal, although I knew I had been capable of a stronger performance.",
+        scores: {
+          mine: { ippon: 0, wazaAri: 0, yuko: 1, shidos: 1 },
+          opponent: { ippon: 0, wazaAri: 0, yuko: 0, shidos: 1 },
+        },
+      }),
+    ],
+
+    lessons: [
       {
-        title: "FOCUS",
-        text: "Start the first fight with the same concentration I found later in Madrid. Be ready from the opening grip.",
+        title: "BEYOND THE GOLD",
+        text: "Winning gold did not remove my disappointment with the final. I arrived convinced that I could win, but that confidence affected the urgency and intensity I brought to the competition. I fought cautiously throughout the day, and in the final I settled for protecting a lead rather than producing the performance I knew I could deliver. Compared with Madrid, the difference was clear. This was a reminder that I must judge my judo by the quality of the performance as well as the result.",
       },
       {
-        title: "CONTROL",
-        text: "Establish my grips, stay patient and adapt to each opponent. Keep the pressure without rushing the opportunities.",
-      },
-      {
-        title: "GOLD",
-        text: "The goal is another gold medal. Approach each fight properly and earn the result one match at a time.",
+        title: "CONTROLLED AGGRESSION",
+        text: "Whenever an opponent became aggressive, I responded by increasing my own aggression. That reaction did not always help me create opportunities or improve my control of the contest. I need to direct that intensity into purposeful gripping, movement, and attacks rather than simply matching my opponent's energy. With no confirmed competition date ahead, I have time to work on staying composed while maintaining the pressure and initiative I want in my judo.",
       },
     ],
+
+    changes: [
+      {
+        before:
+          "I trusted my technique, endurance, strength, and tactics so completely that I approached the event more like a training session than a competition. I expected to win gold, but I did not bring the same sense of urgency that had driven my performance in Madrid.",
+        after:
+          "The gold medal confirmed my ability, but the final exposed the cost of becoming too comfortable. Confidence must support my preparation and focus, never replace them. Every opponent deserves my full attention, and every contest demands that I be ready to perform from the opening exchange.",
+      },
+    ],
+
+    progression: {
+      eyebrow: "ACT 07 · FINISHING STRONG",
+      text: "I closed my final competition of the year with a fourth consecutive gold medal. My record now stands at 44 wins from 52 contests, with 13 podium finishes in 14 competitions. I reached 11 finals and won eight of them. These results mark real progress, but this competition also made the next priorities clear: sharper focus, controlled aggression, and the discipline to turn confidence into consistent performance. With the next competition date still unconfirmed, I will use this period to recover, refine my technique and tactics, and continue building my strength and endurance.",
+    },
+
     navigation: {
       previous: { id: "super-copa-espana-madrid-junior-2026" },
       next: null,

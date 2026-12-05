@@ -545,7 +545,7 @@
     box-shadow 0.35s ease;
 }
 
-.journey-track:not(.is-animating) .journey-item:hover {
+.journey-track:not(.is-animating) .journey-item:not(.next):hover {
   cursor: pointer;
 }
 
@@ -712,6 +712,16 @@
 .journey-item.next .journey-card {
   height: auto;
 }
+.journey-item.next .journey-card-info {
+  gap: 16px;
+  padding: 6px 0 10px;
+}
+
+.journey-item.next .journey-card-row {
+  flex-direction: column;
+  gap: 4px;
+}
+
 .journey-item.next .journey-card-content {
   padding-bottom: 14px;
 }
